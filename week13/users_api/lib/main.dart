@@ -24,7 +24,7 @@ Future<void> main() async {
   final token = await store.readToken();
 
   final api = ApiClient(http.Client(), store);
-  final cache = FileUsersCache();
+  final cache = const FileUsersCache();
 
   final UserRepository repo = HttpUserRepository(api, cache);
   // final UserRepository repo = FakeUserRepository();

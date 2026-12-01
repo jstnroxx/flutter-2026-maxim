@@ -28,7 +28,7 @@ class UserDetailScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('User')),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(16.0),
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

@@ -57,7 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
         title: const Text('Sign in'),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Form(
           autovalidateMode: AutovalidateMode.onUserInteraction,
           key: _formKey,
@@ -65,7 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               Card(
                 child: Padding(
-                  padding: EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(8),
                   child: TextFormField(
                     controller: _email,
                     validator: (value) {
@@ -94,7 +94,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               Card(
                 child: Padding(
-                  padding: EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(8),
                   child: TextFormField(
                     controller: _password,
                     validator: (value) {
@@ -122,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               Card(
                 child: Padding(
-                  padding: EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(8),
                   child: TextFormField(
                     controller: _confirm,
                     validator: (value) {
@@ -145,7 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               FilledButton(
                 onPressed: _busy ? null : () => _submit(auth),
-                child: Text('Sign in'),
+                child: const Text('Sign in'),
               ),
             ],
           ),

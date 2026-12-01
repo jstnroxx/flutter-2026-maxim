@@ -68,7 +68,7 @@ class FakeUserRepository implements UserRepository {
       }
     }
 
-    throw NotFoundException();
+    throw const NotFoundException();
   }
 
   @override
