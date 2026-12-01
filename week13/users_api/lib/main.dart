@@ -26,13 +26,16 @@ Future<void> main() async {
   final api = ApiClient(http.Client(), store);
   final cache = UsersCache();
 
+  final UserRepository repo = HttpUserRepository(api, cache);
+  // final UserRepository repo = FakeUserRepository();
+
   runApp(MultiProvider(
     providers: [
       ChangeNotifierProvider(
         create: (_) => SettingsModel(prefs, dark: dark, city: city),
       ),
       ChangeNotifierProvider(
-        create: (_) => UsersModel(UserRepository(api, cache))..load(),
+        create: (_) => UsersModel(repo)..load(),
       ),
       ChangeNotifierProvider(
         create: (_) => AuthModel(store, signedIn: token != null),
