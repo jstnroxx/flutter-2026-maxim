@@ -20,11 +20,11 @@ Future<void> main() async {
   final dark = await prefs.getBool('darkMode') ?? false;
   final city = await prefs.getString('cityFilter'); // String?
 
-  const store = SecureStore();
+  const store = DiskSecureStore();
   final token = await store.readToken();
 
   final api = ApiClient(http.Client(), store);
-  final cache = UsersCache();
+  final cache = FileUsersCache();
 
   final UserRepository repo = HttpUserRepository(api, cache);
   // final UserRepository repo = FakeUserRepository();

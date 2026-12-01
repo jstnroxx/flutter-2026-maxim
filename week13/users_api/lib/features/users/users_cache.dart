@@ -5,8 +5,13 @@ import 'package:path_provider/path_provider.dart';
 
 import 'user.dart';
 
-class UsersCache {
-  const UsersCache();
+abstract interface class UsersCache {
+  Future<void> save(List<User> users);
+  Future<List<User>?> load();
+}
+
+class FileUsersCache implements UsersCache {
+  const FileUsersCache();
 
   static const String _filename = 'users.json';
 
@@ -16,6 +21,7 @@ class UsersCache {
     return File('${dir.path}/$_filename');
   }
 
+  @override
   Future<void> save(List<User> users) async {
     final File file = await _file();
 
@@ -24,6 +30,7 @@ class UsersCache {
     );
   }
 
+  @override
   Future<List<User>?> load() async {
     final File file = await _file();
     if (!await file.exists()) return null;
