@@ -25,3 +25,6 @@ fromEnvironment evaluates values strictly at compile time via
 --dart-define flags. Those values are baked directly into the 
 compiled binary as immutable constants and cannot be modified 
 while the app is running.
+
+# Level 5
+app-arm64-v8a-release.apk size is 17.1 MB.
