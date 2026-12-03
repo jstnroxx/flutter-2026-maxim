@@ -21,7 +21,7 @@ class SettingsScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Settings')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Center(
+        child: SingleChildScrollView(
           child: Column(
             children: [
               Card(
@@ -63,29 +63,21 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: TextButton(
-                    onPressed: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AboutScreen()));
-                    },
-                    child: const Text('About'),
-                  ),
-                ),
+              OutlinedButton(
+                onPressed: () {
+                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AboutScreen()));
+                },
+                child: const Text('About'),
               ),
-              const Spacer(),
-              SafeArea(
-                child: OutlinedButton(
-                  onPressed: () async {
-                    await auth.logout();
+              OutlinedButton(
+                onPressed: () async {
+                  await auth.logout();
 
-                    if (!context.mounted) return;
+                  if (!context.mounted) return;
 
-                    Navigator.popUntil(context, (route) => route.isFirst);
-                  },
-                  child: const Text('Logout'),
-                ),
+                  Navigator.popUntil(context, (route) => route.isFirst);
+                },
+                child: const Text('Logout'),
               ),
             ],
           ),
