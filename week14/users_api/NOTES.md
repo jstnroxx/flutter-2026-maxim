@@ -19,3 +19,9 @@ sign your App Bundle when uploading to the Play Console (Upload Key).
 To completely erase key.properties (and your .jks file) from every 
 commit in history, use git filter-repo (the modern replacement for 
 git filter-branch) followed by a force push.
+
+# Level 3
+fromEnvironment evaluates values strictly at compile time via 
+--dart-define flags. Those values are baked directly into the 
+compiled binary as immutable constants and cannot be modified 
+while the app is running.

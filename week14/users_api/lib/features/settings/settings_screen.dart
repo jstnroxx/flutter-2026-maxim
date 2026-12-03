@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:users_api/features/auth/auth_model.dart';
+import 'package:users_api/core/env.dart';
 import 'settings_model.dart';
-import '../users/users_model.dart';
+import 'package:users_api/features/users/users_model.dart';
 import 'about_screen.dart';
+import 'widgets/host_dialog.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -63,6 +66,29 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              if (kDebugMode)
+                Card(
+                  child: ListTile(
+                    leading: const Text('Developer'),
+                    title: const Text('API host'),
+                    subtitle: Text(settings.hostOverride ?? 'unknown.com'),
+                    trailing: OutlinedButton(
+                      onPressed: () async {
+                        final String? result = await showDialog<String>(
+                          context: context,
+                          builder: (BuildContext dialogContext) {
+                            return HostDialog(initial: settings.hostOverride ?? Env.host);
+                          },
+                        );
+
+                        if (result != null) {
+                          await settings.setHostOverride(result);
+                        }
+                      },
+                      child: const Text('Set'),
+                    ),
+                  ),
+                ),
               OutlinedButton(
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AboutScreen()));

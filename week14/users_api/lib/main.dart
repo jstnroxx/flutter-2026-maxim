@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
@@ -22,10 +23,17 @@ Future<void> main() async {
   final dark = await prefs.getBool('darkMode') ?? false;
   final city = await prefs.getString('cityFilter'); // String?
 
+  final SettingsModel settings = SettingsModel(prefs, dark: dark, city: city);
+  if (kDebugMode) {
+    await settings.loadHostOverride();
+  }
+
+  final String host = kDebugMode ? settings.hostOverride ?? Env.host : Env.host;
+
   const store = DiskSecureStore();
   final token = await store.readToken();
 
-  final api = ApiClient(http.Client(), store, host: Env.host);
+  final api = ApiClient(http.Client(), store, host: host);
   final cache = const FileUsersCache();
 
   final UserRepository repo = Env.useFakes
@@ -34,9 +42,7 @@ Future<void> main() async {
 
   runApp(MultiProvider(
     providers: [
-      ChangeNotifierProvider(
-        create: (_) => SettingsModel(prefs, dark: dark, city: city),
-      ),
+      ChangeNotifierProvider<SettingsModel>.value(value: settings),
       ChangeNotifierProvider(
         create: (_) => UsersModel(repo)..load(),
       ),
